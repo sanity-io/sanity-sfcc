@@ -33,7 +33,6 @@ import MarketingTilesCarousel from '../../components/marketing-tiles'
 import {getConfig} from '@salesforce/pwa-kit-runtime/utils/ssr-config'
 import {toBoolean} from '../../../../config/utils'
 import {useSanityQuery} from '../../sanity/lib/queryStore'
-import {HOMEPAGE_QUERY} from '../../sanity/lib/queries'
 /**
  * This is the home page for Retail React App.
  * The page is created for demonstration purposes.
@@ -77,7 +76,7 @@ const Home = () => {
         config.app.SANITY_INTEGRATION_ENABLED?.toLowerCase()
     )
 
-    const {data: sanityHomepage} = useSanityQuery(HOMEPAGE_QUERY, {id: 'home-page'})
+    const {data: sanityHomepage} = useSanityQuery('homepage', {id: 'home-page'})
     const hero = sanityHomepage?.hero
     const marketingTiles = sanityHomepage?.marketingTiles
 

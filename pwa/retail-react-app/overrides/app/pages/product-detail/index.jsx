@@ -63,7 +63,6 @@ import {useStoreLocatorModal} from '@salesforce/retail-react-app/app/hooks/use-s
 import {isPickupMethod} from '@salesforce/retail-react-app/app/utils/shipment-utils'
 import {useProductInventory} from '@salesforce/retail-react-app/app/hooks/use-product-inventory'
 import {useSanityQuery} from '../../sanity/lib/queryStore'
-import {PRODUCT_QUERY} from '../../sanity/lib/queries'
 const ProductDetail = () => {
     const {formatMessage} = useIntl()
     const history = useHistory()
@@ -136,7 +135,7 @@ const ProductDetail = () => {
     )
     const pId = urlParams.get('pid') || productId
     const {data: sanityProduct} = useSanityQuery(
-        PRODUCT_QUERY,
+        'product',
         {id: `sfcc-product-${pId}`},
         {enabled: Boolean(pId)}
     )

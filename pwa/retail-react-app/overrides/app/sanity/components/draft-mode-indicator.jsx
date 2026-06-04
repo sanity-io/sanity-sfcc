@@ -7,8 +7,11 @@ import {getPreviewToken, getPreviewPerspective} from '../lib/preview-token'
  * Presentation tool. Gives editors a clear signal that they're viewing draft
  * content and a one-click way to exit back to published mode.
  *
- * Reads the signed __sanity_preview cookie directly via document.cookie,
- * so no server-side prop threading is needed.
+ * Reads the signed __sanity_preview cookie via document.cookie. In production
+ * the cookie is httpOnly and this component will not render — editors are
+ * expected to use the Sanity Presentation tool's own UI there.
+ * In staging/dev, set the MRT env var SANITY_PREVIEW_COOKIE_JS_READABLE=true
+ * to make the cookie JS-readable and re-enable this banner.
  */
 export default function DraftModeIndicator() {
     const [preview, setPreview] = useState(null)

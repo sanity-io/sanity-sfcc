@@ -108,54 +108,6 @@
                         }
                     ]
                 }
-            },
-            {
-                "@type-id": "custom.SanityDeleteFeedByType",
-                "description": "Soft delete Products or Categories in Sanity by setting isDeleted to true",
-                "@supports-site-context": "true",
-                "@supports-organization-context": "false",
-                "@supports-parallel-execution": "false",
-                "module": "int_sanity_connect/cartridge/scripts/jobs/sync/deleteFeedByType/deleteFeedByType.js",
-                "before-step-function": "beforeStep",
-                "total-count-function": "getTotalCount",
-                "read-function": "read",
-                "process-function": "process",
-                "write-function": "write",
-                "after-step-function": "afterStep",
-                "chunk-size": 20,
-                "parameters": {
-                    "parameters": [
-                        {
-                            "@name": "feedType",
-                            "@type": "string",
-                            "@required": "true",
-                            "@trim": "true",
-                            "enum-values": {
-                                "value": ["category", "product"]
-                            }
-                        },
-                        {
-                            "@name": "sfccIds",
-                            "@type": "string",
-                            "@required": "true",
-                            "@trim": "true",
-                            "max-length": "999",
-                            "description": "Comma Separated string of sfcc category IDs should not exceed 999 characters"
-                        }
-                    ]
-                },
-                "status-codes": {
-                    "status": [
-                        {
-                            "@code": "ERROR",
-                            "description": "Used when an error occurred."
-                        },
-                        {
-                            "@code": "OK",
-                            "description": "Used when everything went well."
-                        }
-                    ]
-                }
             }
         ]
     }

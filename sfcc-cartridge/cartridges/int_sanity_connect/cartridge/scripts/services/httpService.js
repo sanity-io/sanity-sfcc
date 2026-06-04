@@ -22,7 +22,10 @@ module.exports.init = function init() {
           };
         },
         filterLogMessage: function filterLogMessage(message) {
-          return message;
+          if (!message) return message;
+          return String(message)
+            .replace(/Authorization:\s*Bearer\s+\S+/gi, 'Authorization: Bearer ***REDACTED***')
+            .replace(/("?(?:api[_-]?)?token"?\s*[:=]\s*"?)[^"&\s,}]+/gi, '$1***REDACTED***');
         }
       }
     );

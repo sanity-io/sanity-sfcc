@@ -59,7 +59,6 @@ import PageDesignerPromotionalBanner from '@salesforce/retail-react-app/app/page
 import StoreInventoryFilter from '@salesforce/retail-react-app/app/pages/product-list/partials/inventory-filter'
 import Island from '@salesforce/retail-react-app/app/components/island'
 import {useSanityQuery} from '../../sanity/lib/queryStore'
-import {CATEGORY_QUERY} from '../../sanity/lib/queries'
 import {insertTilesByPosition} from '../../sanity/lib/utils'
 import {toBoolean} from '../../../../config/utils'
 import HeroBanner from '../../components/hero-banner'
@@ -448,7 +447,7 @@ const ProductList = (props) => {
     )
 
     const {data: sanityCategory} = useSanityQuery(
-        CATEGORY_QUERY,
+        'category',
         params.categoryId ? {categoryId: params.categoryId} : {},
         {enabled: !!params.categoryId}
     )
